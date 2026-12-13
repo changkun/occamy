@@ -20,18 +20,18 @@ RUN CGO_ENABLED=0 go build -trimpath -o occamyd .
 # The license, notice and patent files of the Go code compiled in.
 RUN sh scripts/third-party-licenses.sh THIRD_PARTY_LICENSES
 # The licences of the lossy tile encoders, for the runtime image's
-# licenses/, with the PATENTS file gen2brain/vpx ships: the WebM Project's
-# patent grant, which covers Google's implementations of VP8 and does not
-# name vpx's port.
+# licenses/. vpx ports libwebp, under COPYING, with parts from webpkit,
+# under COPYING.webpkit, and VP8 tables from libvpx, under
+# COPYING.libvpx. Its PATENTS file is the WebM Project's patent grant,
+# which covers Google's implementations of VP8 and does not name vpx's
+# port.
 RUN mkdir -p /licenses/vpx /licenses/jpegn \
 	&& vpx=$(go list -m -f '{{.Dir}}' github.com/gen2brain/vpx) \
-	&& cp "$vpx/COPYING" "$vpx/COPYING.webpkit" "$vpx/PATENTS" /licenses/vpx/ \
+	&& cp "$vpx/COPYING" "$vpx/COPYING.libvpx" "$vpx/COPYING.webpkit" "$vpx/PATENTS" /licenses/vpx/ \
 	&& cp "$(go list -m -f '{{.Dir}}' github.com/gen2brain/jpegn)/LICENSE" /licenses/jpegn/
-# The licences of scroll detection's row hash, xxh3, and of the CPU
-# feature detection it compiles into amd64 builds.
-RUN mkdir -p /licenses/xxh3 /licenses/cpuid \
-	&& cp "$(go list -m -f '{{.Dir}}' github.com/zeebo/xxh3)/LICENSE" /licenses/xxh3/ \
-	&& cp "$(go list -m -f '{{.Dir}}' github.com/klauspost/cpuid/v2)/LICENSE" /licenses/cpuid/
+# The licence of scroll detection's row hash, xxh3.
+RUN mkdir -p /licenses/xxh3 \
+	&& cp "$(go list -m -f '{{.Dir}}' github.com/zeebo/xxh3)/LICENSE" /licenses/xxh3/
 # The directory of occamyd's signing key, for the runtime image.
 RUN mkdir -p /var/lib/occamy
 
@@ -53,7 +53,6 @@ COPY --from=build /occamy/THIRD_PARTY_LICENSES ./licenses/
 COPY --from=build /licenses/vpx ./licenses/vpx/
 COPY --from=build /licenses/jpegn ./licenses/jpegn/
 COPY --from=build /licenses/xxh3 ./licenses/xxh3/
-COPY --from=build /licenses/cpuid ./licenses/cpuid/
 # jpegn's adaptive quantisation and progressive scans are ported from
 # jpegli, whose notice jpegn's own LICENSE does not carry.
 COPY third_party/jpegli/LICENSE ./licenses/jpegli/

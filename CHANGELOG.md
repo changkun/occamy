@@ -84,6 +84,11 @@ Releases before 0.5.0 were tagged without the `v` prefix.
   When a signal stops it, it logs `received terminated: shutting down;
   a second signal stops occamyd at once` first and `occamyd has
   stopped` last.
+- Go dependencies are upgraded, among them the tile encoders,
+  `gen2brain/vpx` 0.4.1 and `gen2brain/jpegn` 0.7.2, whose payloads in
+  `protocol/testdata/codecs.json` are unchanged. The image's `licenses/` adds vpx's
+  COPYING.libvpx, the licence of the VP8 tables vpx takes from libvpx,
+  and drops cpuid's, since `zeebo/xxh3` 1.2.0 no longer links it.
 
 ### Fixed
 

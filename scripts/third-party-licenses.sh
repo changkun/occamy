@@ -36,8 +36,7 @@ section() {
 # without duplicates. Each go list writes to a file of its own, since in
 # a pipeline its failure would go unseen: the build stage's sh, dash, has
 # no pipefail. Both architectures are listed, whatever the host's, since
-# a module may be compiled into one only, as zeebo/xxh3 compiles
-# klauspost/cpuid into amd64 builds.
+# a module may be compiled into one only.
 deps() {
 	for goos in linux darwin windows; do
 		for goarch in amd64 arm64; do

@@ -16,7 +16,7 @@ affects:
   - client/occamy-web/src/protocol/
 effort: large
 created: 2026-10-29
-updated: 2026-11-03
+updated: 2026-12-13
 author: Changkun Ou
 dispatched_task_id: null
 ---
@@ -527,7 +527,8 @@ Done on 2026-10-30.
   quantisation and progressive scans are ported from jpegli;
   `THIRD_PARTY_LICENSES` now takes PATENTS files, Go's and
   golang.org/x's among them, and jpegli's notice after jpegn's once
-  occamyd links jpegn.
+  occamyd links jpegn. Since vpx v0.4.1, which takes VP8 tables from
+  libvpx, the image's `licenses/` also carries vpx's COPYING.libvpx.
 
 **Decisions.**
 
@@ -874,7 +875,9 @@ set it.
   jpegn's are. `scripts/third-party-licenses.sh` now lists every
   release platform's architectures as well as its systems, so cpuid's
   licence reaches `THIRD_PARTY_LICENSES` whichever host runs it; since
-  occamyd links `internal/stream`, both are listed there.
+  occamyd links `internal/stream`, both are listed there. xxh3 v1.2.0
+  detects CPU features with `golang.org/x/sys/cpu` instead, so occamyd
+  no longer links cpuid, and the image carries xxh3's licence alone.
 
 **Measurements.** Results, method and load are in
 [measurements/scroll.md](measurements/scroll.md). The
