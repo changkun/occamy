@@ -1,7 +1,11 @@
 version: 2
 updates:
+  # bench/codecs replaces the occamy module with the repository, so its
+  # go.mod must take the encoder versions the root's does.
   - package-ecosystem: gomod
-    directory: /
+    directories:
+      - /
+      - /bench/codecs
     schedule:
       interval: weekly
     groups:
