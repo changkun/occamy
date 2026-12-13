@@ -4,10 +4,10 @@ go 1.26.4
 
 require (
 	changkun.de/x/occamy v0.0.0
-	github.com/deepteams/webp v1.2.8
+	github.com/deepteams/webp v1.2.9
 	github.com/gen2brain/jpegn v0.7.2
 	github.com/gen2brain/vpx v0.4.1
-	github.com/klauspost/compress v1.20.3
+	github.com/klauspost/compress v1.20.5
 )
 
 replace changkun.de/x/occamy => ../..

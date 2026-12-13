@@ -11,11 +11,11 @@ require (
 	github.com/jezek/xgb v1.3.1
 	github.com/zeebo/xxh3 v1.2.0
 	go.yaml.in/yaml/v3 v3.0.6
-	golang.org/x/crypto v0.60.0
-	golang.org/x/image v0.48.0
+	golang.org/x/crypto v0.61.0
+	golang.org/x/image v0.49.0
 	golang.org/x/oauth2 v0.38.0
-	golang.org/x/sys v0.50.0
-	golang.org/x/text v0.44.0
+	golang.org/x/sys v0.51.0
+	golang.org/x/text v0.45.0
 )
 
 require github.com/go-jose/go-jose/v4 v4.1.8 // indirect
