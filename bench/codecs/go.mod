@@ -7,7 +7,7 @@ require (
 	github.com/deepteams/webp v1.2.9
 	github.com/gen2brain/jpegn v0.7.2
 	github.com/gen2brain/vpx v0.4.1
-	github.com/klauspost/compress v1.20.5
+	github.com/klauspost/compress v1.21.0
 )
 
 replace changkun.de/x/occamy => ../..
