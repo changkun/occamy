@@ -4,5 +4,5 @@ github.com/gen2brain/jpegn v0.7.2 h1:oY/DN9iJGU8OgN2ht9nnpCmGunBKsBj6BFSOFd5VlkA
 github.com/gen2brain/jpegn v0.7.2/go.mod h1:eLK7Phns9KIRBI12Ku4z1yHG9tSR8/lE77rsG9oq9LU=
 github.com/gen2brain/vpx v0.4.1 h1:h4+3kYWRxkGGVHT70lV4Uw7C746Cs2SG3AuHNQRtCaE=
 github.com/gen2brain/vpx v0.4.1/go.mod h1:NlJvTOzTX5yJZpis/fWJaZdEMFSVogFssLX/WuQbJP8=
-github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
-github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
+github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
