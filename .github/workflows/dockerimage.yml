@@ -47,11 +47,11 @@ jobs:
       with:
         go-version: stable
     # Linters and formatters are configured in .golangci.yml.
-    - uses: golangci/golangci-lint-action@v9
+    - uses: golangci/golangci-lint-action@v10
       with:
         version: v2.15.0
     # The RDP integration tests build only under their tag.
-    - uses: golangci/golangci-lint-action@v9
+    - uses: golangci/golangci-lint-action@v10
       with:
         version: v2.15.0
         args: --build-tags=rdp_integration ./internal/rdp/... ./internal/backend/rdp/...
